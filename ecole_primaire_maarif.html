@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المدرسة الابتدائية الرائدة — المعاريف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ==============================
+   VARIABLES & RESET
+   ============================== */
+:root {
+  --green:    #0F6E56;
+  --green-l:  #1D9E75;
+  --green-xl: #E1F5EE;
+  --gold:     #BA7517;
+  --gold-l:   #FAEEDA;
+  --red:      #A32D2D;
+  --red-l:    #FCEBEB;
+  --blue:     #185FA5;
+  --blue-l:   #E6F1FB;
+  --text:     #1a1a1a;
+  --text-m:   #4a4a4a;
+  --text-s:   #7a7a7a;
+  --bg:       #F8F6F1;
+  --white:    #ffffff;
+  --border:   rgba(0,0,0,0.09);
+  --shadow:   0 2px 20px rgba(0,0,0,0.07);
+  --r:        10px;
+  --rl:       16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+  direction: rtl;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ==============================
+   TICKER BANNER
+   ============================== */
+.ticker {
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  overflow: hidden;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.ticker-label {
+  background: var(--gold);
+  color: #fff;
+  padding: 0 14px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.ticker-track {
+  display: flex;
+  animation: ticker 28s linear infinite;
+  white-space: nowrap;
+  gap: 60px;
+  padding-right: 60px;
+}
+.ticker-track span { opacity: 0.92; }
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ==============================
+   HEADER
+   ============================== */
+header {
+  background: var(--white);
+  border-bottom: 2px solid var(--green);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-icon svg { width: 26px; height: 26px; fill: #fff; }
+.logo-text .name {
+  font-family: 'Amiri', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.2;
+}
+.logo-text .sub {
+  font-size: 11px;
+  color: var(--text-s);
+}
+nav { display: flex; align-items: center; gap: 4px; }
+nav a {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: var(--r);
+  color: var(--text-m);
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+nav a:hover { background: var(--green-xl); color: var(--green); }
+nav a.active { background: var(--green); color: #fff; }
+.lang-btn {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-m);
+  transition: all 0.2s;
+}
+.lang-btn:hover { border-color: var(--green); color: var(--green); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+}
+.mobile-menu-panel {
+  background: var(--white);
+  width: 280px;
+  height: 100%;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+.mobile-menu-panel a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--r);
+  font-size: 15px;
+  color: var(--text);
+  transition: background 0.2s;
+}
+.mobile-menu-panel a:hover { background: var(--green-xl); color: var(--green); }
+.mobile-menu.open { display: block; }
+.mobile-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text);
+  margin-bottom: 16px;
+  align-self: flex-end;
+}
+
+/* ==============================
+   HERO
+   ============================== */
+.hero {
+  background: linear-gradient(135deg, var(--green) 0%, #0a4a38 100%);
+  color: #fff;
+  padding: 72px 20px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpolygon points='30 0 60 30 30 60 0 30'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.hero h1 span { color: #FAC775; }
+.hero p {
+  font-size: 16px;
+  opacity: 0.88;
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 700;
+  transition: opacity 0.2s, transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-outline {
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: var(--r);
+  font-size: 14px;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+.hero-stats {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--rl);
+  padding: 28px;
+  backdrop-filter: blur(8px);
+}
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Amiri', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #FAC775;
+  line-height: 1;
+}
+.stat-label { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+
+/* ==============================
+   SECTION COMMON
+   ============================== */
+section { padding: 60px 20px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-header { margin-bottom: 32px; }
+.section-header h2 {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+.section-header p { font-size: 14px; color: var(--text-s); }
+.section-header .line {
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+/* ==============================
+   NEWS
+   ============================== */
+#news { background: var(--white); }
+.news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.news-card {
+  background: var(--bg);
+  border-radius: var(--rl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.news-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.news-img {
+  height: 160px;
+  background: var(--green-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+.news-body { padding: 16px; }
+.news-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.tag-green  { background: var(--green-xl); color: var(--green); }
+.tag-gold   { background: var(--gold-l);   color: var(--gold); }
+.tag-red    { background: var(--red-l);    color: var(--red); }
+.tag-blue   { background: var(--blue-l);   color: var(--blue); }
+.news-date  { font-size: 12px; color: var(--text-s); }
+.news-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.45; }
+.news-card p  { font-size: 13px; color: var(--text-m); }
+.read-more { font-size: 13px; color: var(--green); margin-top: 10px; display: inline-block; font-weight: 500; }
+
+/* Announcements strip */
+.ann-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.ann-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--white);
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  transition: border-color 0.2s;
+}
+.ann-item:hover { border-color: var(--green-l); }
+.ann-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green-l);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.ann-dot.urgent { background: var(--red); }
+.ann-text .title { font-size: 14px; font-weight: 500; }
+.ann-text .meta  { font-size: 12px; color: var(--text-s); margin-top: 2px; }
+.news-section-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ==============================
+   CALENDAR
+   ============================== */
+#calendar { background: var(--bg); }
+.cal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.cal-box {
+  background: var(--white);
+  border-radius: var(--rl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.cal-header {
+  background: var(--green);
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+}
+.cal-header button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cal-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--green-xl);
+}
+.cal-days-header span {
+  text-align: center;
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 700;
+  padding: 8px 0;
+}
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 8px;
+  gap: 2px;
+}
+.cal-day {
+  text-align: center;
+  padding: 7px 0;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+  position: relative;
+}
+.cal-day:hover { background: var(--green-xl); }
+.cal-day.today { background: var(--green); color: #fff; font-weight: 700; }
+.cal-day.holiday { color: var(--red); font-weight: 500; }
+.cal-day.event::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.cal-day.empty { opacity: 0; pointer-events: none; }
+.events-list { padding: 0 16px 16px; }
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 13px;
+}
+.event-item:last-child { border-bottom: none; }
+.event-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ==============================
+   LEVELS / CURRICULUM
+   ============================== */
+#levels { background: var(--white); }
+.levels-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.tab-btn {
+  padding: 8px 18px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-m);
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.2s;
+}
+.tab-btn.active { background: var(--green); border-color: var(--green); color: #fff; font-weight: 500; }
+.tab-btn:hover:not(.active) { border-color: var(--green); color: var(--green); }
+.level-content { display: none; }
+.level-content.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.subject-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 18px 14px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.subject-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.subject-icon { font-size: 28px; margin-bottom: 8px; }
+.subject-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.subject-fr   { font-size: 11px; color: var(--text-s); }
+
+/* ==============================
+   DOCS
+   ============================== */
+#docs { background: var(--bg); }
+.docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.doc-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.doc-card:hover { border-color: var(--green-l); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.doc-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.doc-body .title  { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.doc-body .size   { font-size: 12px; color: var(--text-s); }
+.doc-body .season { font-size: 11px; color: var(--green); margin-top: 2px; }
+
+/* ==============================
+   SPACES (PROF / PARENT)
+   ============================== */
+#spaces { background: var(--white); }
+.spaces-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.space-card {
+  border-radius: var(--rl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.space-header {
+  padding: 22px 24px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.space-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+.space-header h3 { font-size: 18px; font-weight: 700; color: #fff; }
+.space-header p  { font-size: 12px; opacity: 0.85; color: #fff; margin-top: 2px; }
+.space-body { padding: 18px 20px; }
+.space-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  font-size: 14px;
+  border-bottom: 0.5px solid var(--border);
+  color: var(--text-m);
+  transition: color 0.2s;
+}
+.space-link:last-child { border-bottom: none; }
+.space-link:hover { color: var(--green); }
+.space-link .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-l); flex-shrink: 0; }
+
+/* ==============================
+   GALLERY
+   ============================== */
+#gallery { background: var(--bg); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 160px 160px;
+  gap: 10px;
+}
+.gallery-item {
+  border-radius: var(--r);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery-thumb {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  transition: transform 0.3s;
+}
+.gallery-item:hover .gallery-thumb { transform: scale(1.05); }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15,110,86,0);
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  transition: background 0.3s;
+}
+.gallery-item:hover .gallery-overlay { background: rgba(15,110,86,0.5); }
+.gallery-caption {
+  color: #fff;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+/* ==============================
+   CONTACT
+   ============================== */
+#contact { background: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--bg);
+  padding: 14px 16px;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+}
+.contact-item-icon {
+  width: 38px; height: 38px;
+  background: var(--green-xl);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.contact-item .label { font-size: 12px; color: var(--text-s); }
+.contact-item .val   { font-size: 14px; font-weight: 500; margin-top: 2px; }
+.contact-form { background: var(--bg); border-radius: var(--rl); padding: 24px; border: 1px solid var(--border); }
+.contact-form h3 { font-size: 17px; font-weight: 700; margin-bottom: 18px; color: var(--green); }
+.form-row { margin-bottom: 14px; }
+.form-row label { display: block; font-size: 13px; color: var(--text-m); margin-bottom: 5px; font-weight: 500; }
+.form-row input,
+.form-row textarea,
+.form-row select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 10px 13px;
+  font-size: 14px;
+  font-family: 'Tajawal', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  transition: border-color 0.2s;
+  direction: rtl;
+}
+.form-row input:focus,
+.form-row textarea:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: var(--green);
+}
+.form-row textarea { resize: vertical; min-height: 90px; }
+.submit-btn {
+  width: 100%;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: background 0.2s, transform 0.2s;
+}
+.submit-btn:hover { background: var(--green-l); transform: translateY(-1px); }
+
+/* ==============================
+   FAQ
+   ============================== */
+#faq { background: var(--bg); }
+.faq-list { display: flex; flex-direction: column; gap: 8px; max-width: 800px; }
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.faq-question {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+}
+.faq-question:hover { background: var(--green-xl); }
+.faq-arrow {
+  font-size: 18px;
+  color: var(--green);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.faq-answer-inner {
+  padding: 0 18px 14px;
+  font-size: 13px;
+  color: var(--text-m);
+  line-height: 1.75;
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+footer {
+  background: #0a2e22;
+  color: rgba(255,255,255,0.8);
+  padding: 48px 20px 24px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.footer-brand .name {
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.footer-brand p { font-size: 13px; line-height: 1.7; opacity: 0.7; }
+.footer-col h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.footer-col a { display: block; font-size: 13px; opacity: 0.7; padding: 3px 0; transition: opacity 0.2s; }
+.footer-col a:hover { opacity: 1; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  opacity: 0.6;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ministry-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* ==============================
+   SCROLL TO TOP
+   ============================== */
+#scrollTop {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 42px; height: 42px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(15,110,86,0.4);
+}
+#scrollTop.visible { opacity: 1; }
+#scrollTop:hover { transform: translateY(-2px); }
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 900px) {
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-stats { display: none; }
+  .hero h1 { font-size: 30px; }
+  .news-section-grid { grid-template-columns: 1fr; }
+  .cal-grid { grid-template-columns: 1fr; }
+  .spaces-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+}
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .header-inner { height: 60px; }
+  section { padding: 44px 16px; }
+  .hero { padding: 48px 16px 40px; }
+  .hero h1 { font-size: 26px; }
+  .level-content.active { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">📢 إعلانات</div>
+  <div class="ticker-track">
+    <span>⭐ انطلاق الدورة الثانية يوم 12 يناير 2026</span>
+    <span>📋 آجال تقديم ملفات منح التفوق: 27 فبراير 2026</span>
+    <span>💉 حملة التلقيح المدرسية: 18-19 مارس 2026</span>
+    <span>🏆 مبارك لتلاميذ المستوى الخامس الفوز بالمسابقة الإقليمية للرياضيات</span>
+    <span>⭐ انطلاق الدورة الثانية يوم 12 يناير 2026</span>
+    <span>📋 آجال تقديم ملفات منح التفوق: 27 فبراير 2026</span>
+    <span>💉 حملة التلقيح المدرسية: 18-19 مارس 2026</span>
+    <span>🏆 مبارك لتلاميذ المستوى الخامس الفوز بالمسابقة الإقليمية للرياضيات</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+      </div>
+      <div class="logo-text">
+        <div class="name">المدرسة الابتدائية الرائدة</div>
+        <div class="sub">المعاريف، الدار البيضاء — المغرب | وزارة التربية الوطنية</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#news" class="active">الأخبار</a>
+      <a href="#calendar">الروزنامة</a>
+      <a href="#levels">المستويات</a>
+      <a href="#docs">وثائق</a>
+      <a href="#spaces">الفضاءات</a>
+      <a href="#gallery">الصور</a>
+      <a href="#contact">تواصل</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="lang-btn" onclick="toggleLang()">FR</button>
+      <div class="hamburger" onclick="openMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" onclick="closeMenu(event)">
+  <div class="mobile-menu-panel">
+    <button class="mobile-close" onclick="closeMenu()">✕</button>
+    <a href="#news"     onclick="closeMenu()">📰 الأخبار والإعلانات</a>
+    <a href="#calendar" onclick="closeMenu()">📅 روزنامة الأنشطة</a>
+    <a href="#levels"   onclick="closeMenu()">📚 المستويات والمواد</a>
+    <a href="#docs"     onclick="closeMenu()">📄 وثائق وتحميلات</a>
+    <a href="#spaces"   onclick="closeMenu()">👨‍🏫 فضاء الأستاذ</a>
+    <a href="#spaces"   onclick="closeMenu()">👨‍👩‍👧 فضاء الولي</a>
+    <a href="#gallery"  onclick="closeMenu()">🖼️ الصور والفيديو</a>
+    <a href="#contact"  onclick="closeMenu()">📞 تواصل معنا</a>
+    <a href="#faq"      onclick="closeMenu()">❓ الأسئلة الشائعة</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>منصة <span>المدرسة الابتدائية</span><br>الرائدة — المعاريف</h1>
+      <p>فضاء مفتوح موجّه للآباء والأساتذة للاطلاع على آخر الأخبار وكل ما يخص مؤسستنا وفق المنهاج الوطني المغربي.</p>
+      <div class="hero-btns">
+        <a href="#news" class="btn-primary">📰 آخر الأخبار</a>
+        <a href="#docs" class="btn-outline">📄 تحميل الوثائق</a>
+      </div>
+      <div class="ministry-badge">🇲🇦 تحت إشراف وزارة التربية الوطنية والتعليم الأولي</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label">مستويات دراسية</div></div>
+        <div class="stat"><div class="stat-num">320</div><div class="stat-label">تلميذ وتلميذة</div></div>
+        <div class="stat"><div class="stat-num">18</div><div class="stat-label">أستاذاً وأستاذة</div></div>
+        <div class="stat"><div class="stat-num">9</div><div class="stat-label">مواد دراسية</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS & ANNOUNCEMENTS -->
+<section id="news">
+  <div class="section-inner">
+    <div class="news-section-grid">
+      <!-- News -->
+      <div>
+        <div class="section-header">
+          <h2>📰 آخر الأخبار</h2>
+          <p>مستجدات المؤسسة والإنجازات التربوية</p>
+          <div class="line"></div>
+        </div>
+        <div class="news-grid">
+          <div class="news-card">
+            <div class="news-img" style="background:#E1F5EE">🏆</div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag-green">إنجازات</span>
+                <span class="news-date">18 نوفمبر 2025</span>
+              </div>
+              <h3>فوز تلاميذ المستوى الخامس بالمسابقة الإقليمية للرياضيات</h3>
+              <p>تحقق إنجاز بارز لأسرتنا التعليمية إذ فاز تلاميذنا بالمرتبة الأولى في المسابقة الإقليمية بتنسيق مع المديرية الإقليمية.</p>
+              <span class="read-more">اقرأ المزيد ←</span>
+            </div>
+          </div>
+          <div class="news-card">
+            <div class="news-img" style="background:#FAEEDA">📚</div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag-gold">دراسي</span>
+                <span class="news-date">12 يناير 2026</span>
+              </div>
+              <h3>انطلاق الدورة الدراسية الثانية للموسم 2025–2026</h3>
+              <p>تُعلن الإدارة عن انطلاق الدورة الثانية. يُرجى من السادة الآباء حرص أبنائهم على الحضور في الوقت المحدد.</p>
+              <span class="read-more">اقرأ المزيد ←</span>
+            </div>
+          </div>
+          <div class="news-card">
+            <div class="news-img" style="background:#E6F1FB">👨‍👩‍👧</div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag-blue">اجتماعات</span>
+                <span class="news-date">2 فبراير 2026</span>
+              </div>
+              <h3>انعقاد الاجتماع الدوري لجمعية آباء وأولياء التلاميذ</h3>
+              <p>تدعو الإدارة جميع الأعضاء إلى الاجتماع الدوري يوم السبت 8 فبراير. جدول الأعمال: متابعة نتائج الدورة الأولى.</p>
+              <span class="read-more">اقرأ المزيد ←</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Announcements -->
+      <div>
+        <div class="section-header">
+          <h2>📋 الإعلانات</h2>
+          <p>تنبيهات هامة من الإدارة</p>
+          <div class="line"></div>
+        </div>
+        <div class="ann-list">
+          <div class="ann-item">
+            <div class="ann-dot urgent"></div>
+            <div class="ann-text">
+              <div class="title">تعطّل الدراسة بسبب الأحوال الجوية — 14 يناير</div>
+              <div class="meta">13 يناير 2026 · <span class="tag tag-red" style="font-size:10px">عاجل</span></div>
+            </div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-dot"></div>
+            <div class="ann-text">
+              <div class="title">آجال تقديم ملفات منح التفوق المدرسي</div>
+              <div class="meta">9 فبراير 2026 · قسم الوثائق</div>
+            </div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-dot"></div>
+            <div class="ann-text">
+              <div class="title">حملة التلقيح المدرسية الموسمية 19–20 مارس</div>
+              <div class="meta">4 مارس 2026 · أحضر سجل التلقيح</div>
+            </div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-dot"></div>
+            <div class="ann-text">
+              <div class="title">توزيع نتائج الدورة الأولى بدءاً من 24 يناير</div>
+              <div class="meta">19 يناير 2026 · السكرتارية</div>
+            </div>
+          </div>
+          <div class="ann-item">
+            <div class="ann-dot"></div>
+            <div class="ann-text">
+              <div class="title">الاحتفال بالمولد النبوي الشريف — برنامج خاص</div>
+              <div class="meta">27 سبتمبر 2025 · أنشطة ثقافية</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <a href="#docs" class="btn-primary" style="font-size:13px;padding:9px 16px">📄 تحميل كل الإعلانات (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>📅 روزنامة الأنشطة والعطل</h2>
+      <p>التقويم المدرسي الرسمي وفق الوزارة — الموسم 2025–2026</p>
+      <div class="line"></div>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-box">
+        <div class="cal-header">
+          <button onclick="prevMonth()">›</button>
+          <span id="calMonthLabel">أبريل 2026</span>
+          <button onclick="nextMonth()">‹</button>
+        </div>
+        <div class="cal-days-header">
+          <span>أحد</span><span>اثن</span><span>ثلا</span><span>أرب</span><span>خمس</span><span>جمع</span><span>سبت</span>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="events-list" id="calEvents"></div>
+      </div>
+      <div class="cal-box">
+        <div style="padding:18px 18px 0;font-weight:500;font-size:15px;color:var(--green)">عطل الموسم الدراسي 2025–2026</div>
+        <div style="padding:0 16px 16px">
+          <div class="event-item"><div class="event-dot" style="background:#e74c3c"></div><div><strong style="font-size:13px">عطلة الخريف</strong> <span style="font-size:12px;color:var(--text-s)">25 أكتوبر – 3 نوفمبر 2025</span></div></div>
+          <div class="event-item"><div class="event-dot" style="background:#e74c3c"></div><div><strong style="font-size:13px">عيد الاستقلال</strong> <span style="font-size:12px;color:var(--text-s)">18 نوفمبر 2025</span></div></div>
+          <div class="event-item"><div class="event-dot" style="background:#e74c3c"></div><div><strong style="font-size:13px">عطلة نهاية السنة</strong> <span style="font-size:12px;color:var(--text-s)">27 ديسمبر 2025 – 11 يناير 2026</span></div></div>
+          <div class="event-item"><div class="event-dot" style="background:#f39c12"></div><div><strong style="font-size:13px">عطلة الفصل الثاني</strong> <span style="font-size:12px;color:var(--text-s)">21 فبراير – 3 مارس 2026</span></div></div>
+          <div class="event-item"><div class="event-dot" style="background:#e74c3c"></div><div><strong style="font-size:13px">عطلة الربيع</strong> <span style="font-size:12px;color:var(--text-s)">11 – 21 أبريل 2026</span></div></div>
+          <div class="event-item"><div class="event-dot" style="background:#1abc9c"></div><div><strong style="font-size:13px">نهاية الموسم الدراسي</strong> <span style="font-size:12px;color:var(--text-s)">26 يونيو 2026</span></div></div>
+          <div class="event-item"><div class="event-dot" style="background:#3498db"></div><div><strong style="font-size:13px">مسابقة الرياضيات الإقليمية</strong> <span style="font-size:12px;color:var(--text-s)">14 نوفمبر 2025</span></div></div>
+          <div class="event-item"><div class="event-dot" style="background:#3498db"></div><div><strong style="font-size:13px">رحلة بيداغوجية</strong> <span style="font-size:12px;color:var(--text-s)">4 مارس 2026</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section id="levels">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>📚 المستويات والمواد الدراسية</h2>
+      <p>المنهاج الوطني المغربي — التعليم الابتدائي</p>
+      <div class="line"></div>
+    </div>
+    <div class="levels-tabs">
+      <button class="tab-btn active" onclick="showLevel(1)">المستوى الأول</button>
+      <button class="tab-btn" onclick="showLevel(2)">المستوى الثاني</button>
+      <button class="tab-btn" onclick="showLevel(3)">المستوى الثالث</button>
+      <button class="tab-btn" onclick="showLevel(4)">المستوى الرابع</button>
+      <button class="tab-btn" onclick="showLevel(5)">المستوى الخامس</button>
+      <button class="tab-btn" onclick="showLevel(6)">المستوى السادس</button>
+    </div>
+    <div id="level-1" class="level-content active">
+      <div class="subject-card"><div class="subject-icon">📖</div><div class="subject-name">اللغة العربية</div><div class="subject-fr">Langue Arabe</div></div>
+      <div class="subject-card"><div class="subject-icon">🔢</div><div class="subject-name">الرياضيات</div><div class="subject-fr">Mathématiques</div></div>
+      <div class="subject-card"><div class="subject-icon">🌍</div><div class="subject-name">النشاط العلمي</div><div class="subject-fr">Activités Scientifiques</div></div>
+      <div class="subject-card"><div class="subject-icon">☪️</div><div class="subject-name">التربية الإسلامية</div><div class="subject-fr">Éducation Islamique</div></div>
+      <div class="subject-card"><div class="subject-icon">🎨</div><div class="subject-name">التربية الفنية</div><div class="subject-fr">Éducation Artistique</div></div>
+      <div class="subject-card"><div class="subject-icon">⚽</div><div class="subject-name">التربية البدنية</div><div class="subject-fr">Éducation Physique</div></div>
+      <div class="subject-card"><div class="subject-icon">🎵</div><div class="subject-name">التربية الموسيقية</div><div class="subject-fr">Éducation Musicale</div></div>
+    </div>
+    <div id="level-2" class="level-content">
+      <div class="subject-card"><div class="subject-icon">📖</div><div class="subject-name">اللغة العربية</div><div class="subject-fr">Langue Arabe</div></div>
+      <div class="subject-card"><div class="subject-icon">🔢</div><div class="subject-name">الرياضيات</div><div class="subject-fr">Mathématiques</div></div>
+      <div class="subject-card"><div class="subject-icon">🇫🇷</div><div class="subject-name">اللغة الفرنسية</div><div class="subject-fr">Langue Française</div></div>
+      <div class="subject-card"><div class="subject-icon">🌍</div><div class="subject-name">النشاط العلمي</div><div class="subject-fr">Activités Scientifiques</div></div>
+      <div class="subject-card"><div class="subject-icon">☪️</div><div class="subject-name">التربية الإسلامية</div><div class="subject-fr">Éducation Islamique</div></div>
+      <div class="subject-card"><div class="subject-icon">🎨</div><div class="subject-name">التربية الفنية</div><div class="subject-fr">Éducation Artistique</div></div>
+      <div class="subject-card"><div class="subject-icon">⚽</div><div class="subject-name">التربية البدنية</div><div class="subject-fr">Éducation Physique</div></div>
+    </div>
+    <div id="level-3" class="level-content">
+      <div class="subject-card"><div class="subject-icon">📖</div><div class="subject-name">اللغة العربية</div><div class="subject-fr">Langue Arabe</div></div>
+      <div class="subject-card"><div class="subject-icon">🔢</div><div class="subject-name">الرياضيات</div><div class="subject-fr">Mathématiques</div></div>
+      <div class="subject-card"><div class="subject-icon">🇫🇷</div><div class="subject-name">اللغة الفرنسية</div><div class="subject-fr">Langue Française</div></div>
+      <div class="subject-card"><div class="subject-icon">🌱</div><div class="subject-name">علوم الحياة والأرض</div><div class="subject-fr">SVT</div></div>
+      <div class="subject-card"><div class="subject-icon">☪️</div><div class="subject-name">التربية الإسلامية</div><div class="subject-fr">Éducation Islamique</div></div>
+      <div class="subject-card"><div class="subject-icon">🗺️</div><div class="subject-name">الاجتماعيات</div><div class="subject-fr">Sciences Sociales</div></div>
+      <div class="subject-card"><div class="subject-icon">🎨</div><div class="subject-name">التربية الفنية</div><div class="subject-fr">Éducation Artistique</div></div>
+      <div class="subject-card"><div class="subject-icon">⚽</div><div class="subject-name">التربية البدنية</div><div class="subject-fr">Éducation Physique</div></div>
+    </div>
+    <div id="level-4" class="level-content">
+      <div class="subject-card"><div class="subject-icon">📖</div><div class="subject-name">اللغة العربية</div><div class="subject-fr">Langue Arabe</div></div>
+      <div class="subject-card"><div class="subject-icon">🔢</div><div class="subject-name">الرياضيات</div><div class="subject-fr">Mathématiques</div></div>
+      <div class="subject-card"><div class="subject-icon">🇫🇷</div><div class="subject-name">اللغة الفرنسية</div><div class="subject-fr">Langue Française</div></div>
+      <div class="subject-card"><div class="subject-icon">🌱</div><div class="subject-name">علوم الحياة والأرض</div><div class="subject-fr">SVT</div></div>
+      <div class="subject-card"><div class="subject-icon">☪️</div><div class="subject-name">التربية الإسلامية</div><div class="subject-fr">Éducation Islamique</div></div>
+      <div class="subject-card"><div class="subject-icon">🗺️</div><div class="subject-name">الاجتماعيات</div><div class="subject-fr">Sciences Sociales</div></div>
+      <div class="subject-card"><div class="subject-icon">💻</div><div class="subject-name">الإعلاميات</div><div class="subject-fr">Informatique</div></div>
+      <div class="subject-card"><div class="subject-icon">⚽</div><div class="subject-name">التربية البدنية</div><div class="subject-fr">Éducation Physique</div></div>
+    </div>
+    <div id="level-5" class="level-content">
+      <div class="subject-card"><div class="subject-icon">📖</div><div class="subject-name">اللغة العربية</div><div class="subject-fr">Langue Arabe</div></div>
+      <div class="subject-card"><div class="subject-icon">🔢</div><div class="subject-name">الرياضيات</div><div class="subject-fr">Mathématiques</div></div>
+      <div class="subject-card"><div class="subject-icon">🇫🇷</div><div class="subject-name">اللغة الفرنسية</div><div class="subject-fr">Langue Française</div></div>
+      <div class="subject-card"><div class="subject-icon">🌱</div><div class="subject-name">علوم الحياة والأرض</div><div class="subject-fr">SVT</div></div>
+      <div class="subject-card"><div class="subject-icon">☪️</div><div class="subject-name">التربية الإسلامية</div><div class="subject-fr">Éducation Islamique</div></div>
+      <div class="subject-card"><div class="subject-icon">🗺️</div><div class="subject-name">الاجتماعيات</div><div class="subject-fr">Sciences Sociales</div></div>
+      <div class="subject-card"><div class="subject-icon">💻</div><div class="subject-name">الإعلاميات</div><div class="subject-fr">Informatique</div></div>
+      <div class="subject-card"><div class="subject-icon">⚽</div><div class="subject-name">التربية البدنية</div><div class="subject-fr">Éducation Physique</div></div>
+      <div class="subject-card"><div class="subject-icon">🎵</div><div class="subject-name">التربية الموسيقية</div><div class="subject-fr">Éducation Musicale</div></div>
+    </div>
+    <div id="level-6" class="level-content">
+      <div class="subject-card"><div class="subject-icon">📖</div><div class="subject-name">اللغة العربية</div><div class="subject-fr">Langue Arabe</div></div>
+      <div class="subject-card"><div class="subject-icon">🔢</div><div class="subject-name">الرياضيات</div><div class="subject-fr">Mathématiques</div></div>
+      <div class="subject-card"><div class="subject-icon">🇫🇷</div><div class="subject-name">اللغة الفرنسية</div><div class="subject-fr">Langue Française</div></div>
+      <div class="subject-card"><div class="subject-icon">🌱</div><div class="subject-name">علوم الحياة والأرض</div><div class="subject-fr">SVT</div></div>
+      <div class="subject-card"><div class="subject-icon">☪️</div><div class="subject-name">التربية الإسلامية</div><div class="subject-fr">Éducation Islamique</div></div>
+      <div class="subject-card"><div class="subject-icon">🗺️</div><div class="subject-name">الاجتماعيات</div><div class="subject-fr">Sciences Sociales</div></div>
+      <div class="subject-card"><div class="subject-icon">💻</div><div class="subject-name">الإعلاميات</div><div class="subject-fr">Informatique</div></div>
+      <div class="subject-card"><div class="subject-icon">🔬</div><div class="subject-name">الفيزياء والكيمياء</div><div class="subject-fr">Physique-Chimie</div></div>
+      <div class="subject-card"><div class="subject-icon">⚽</div><div class="subject-name">التربية البدنية</div><div class="subject-fr">Éducation Physique</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCS -->
+<section id="docs">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>📄 وثائق وتحميلات</h2>
+      <p>جميع الوثائق مجانية ومتاحة بدون تسجيل</p>
+      <div class="line"></div>
+    </div>
+    <div class="docs-grid">
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--red-l)">📋</div>
+        <div class="doc-body">
+          <div class="title">مذكرة التسجيل للموسم 2025–2026</div>
+          <div class="size">PDF · 320 KB</div>
+          <div class="season">الموسم القادم</div>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--green-xl)">🗓️</div>
+        <div class="doc-body">
+          <div class="title">جدول التوقيت الأسبوعي — م. الثالث</div>
+          <div class="size">PDF · 180 KB</div>
+          <div class="season">2025–2026</div>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--gold-l)">📜</div>
+        <div class="doc-body">
+          <div class="title">النظام الداخلي للمؤسسة</div>
+          <div class="size">PDF · 450 KB</div>
+          <div class="season">المرجعية الدائمة</div>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--blue-l)">📊</div>
+        <div class="doc-body">
+          <div class="title">نتائج الدورة الأولى 2025–2026</div>
+          <div class="size">PDF · 210 KB</div>
+          <div class="season">أبريل 2026</div>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--green-xl)">📝</div>
+        <div class="doc-body">
+          <div class="title">التوزيع السنوي للمقررات — م. السادس</div>
+          <div class="size">PDF · 390 KB</div>
+          <div class="season">2025–2026</div>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--red-l)">📣</div>
+        <div class="doc-body">
+          <div class="title">دليل الآباء وأولياء الأمور</div>
+          <div class="size">PDF · 520 KB</div>
+          <div class="season">المرجعية الدائمة</div>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--gold-l)">🏅</div>
+        <div class="doc-body">
+          <div class="title">استمارة طلب منحة التفوق</div>
+          <div class="size">PDF · 150 KB</div>
+          <div class="season">2025–2026</div>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-icon" style="background:var(--blue-l)">📆</div>
+        <div class="doc-body">
+          <div class="title">التقويم المدرسي الرسمي الوزاري</div>
+          <div class="size">PDF · 280 KB</div>
+          <div class="season">2025–2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACES -->
+<section id="spaces">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>🚪 الفضاءات</h2>
+      <p>خدمات مخصصة للأساتذة والآباء</p>
+      <div class="line"></div>
+    </div>
+    <div class="spaces-grid">
+      <div class="space-card">
+        <div class="space-header" style="background:linear-gradient(135deg,#0F6E56,#1D9E75)">
+          <div class="space-icon">👨‍🏫</div>
+          <div>
+            <h3>فضاء الأستاذ</h3>
+            <p>الهيئة التدريسية والموارد البيداغوجية</p>
+          </div>
+        </div>
+        <div class="space-body">
+          <a class="space-link" href="#docs"><div class="dot"></div> الهيئة التدريسية وتخصصاتها</a>
+          <a class="space-link" href="#docs"><div class="dot"></div> التوزيع السنوي للمقررات</a>
+          <a class="space-link" href="#docs"><div class="dot"></div> موارد بيداغوجية مشتركة</a>
+          <a class="space-link" href="#contact"><div class="dot"></div> أوقات الاستقبال والتنسيق</a>
+          <a class="space-link" href="#docs"><div class="dot"></div> النصوص التنظيمية والإدارية</a>
+        </div>
+      </div>
+      <div class="space-card">
+        <div class="space-header" style="background:linear-gradient(135deg,#185FA5,#378ADD)">
+          <div class="space-icon">👨‍👩‍👧</div>
+          <div>
+            <h3>فضاء الولي</h3>
+            <p>كل ما يهم الأسرة والتتبع التربوي</p>
+          </div>
+        </div>
+        <div class="space-body">
+          <a class="space-link" href="#docs"><div class="dot"></div> دليل أولياء الأمور الكامل</a>
+          <a class="space-link" href="#calendar"><div class="dot"></div> مواعيد لجان الآباء</a>
+          <a class="space-link" href="#docs"><div class="dot"></div> نصائح دعم التعلم بالمنزل</a>
+          <a class="space-link" href="#contact"><div class="dot"></div> بروتوكول الغياب والتأخر</a>
+          <a class="space-link" href="#contact"><div class="dot"></div> جمعية الآباء — تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>🖼️ معرض الصور والأنشطة</h2>
+      <p>لقطات من حياة مؤسستنا — الصور منشورة بإذن أولياء الأمور</p>
+      <div class="line"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:#E1F5EE;height:100%">🏫</div>
+        <div class="gallery-overlay"><div class="gallery-caption">المدرسة من الخارج</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:#FAEEDA">🏆</div>
+        <div class="gallery-overlay"><div class="gallery-caption">مسابقة الرياضيات الإقليمية</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:#E6F1FB">⚽</div>
+        <div class="gallery-overlay"><div class="gallery-caption">دوري كرة القدم المدرسية</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:#EEEDFE">🎨</div>
+        <div class="gallery-overlay"><div class="gallery-caption">معرض الأعمال الفنية</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:#EAF3DE">🌿</div>
+        <div class="gallery-overlay"><div class="gallery-caption">رحلة بيداغوجية للطبيعة</div></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-s);margin-top:14px;border-right:3px solid var(--gold);padding-right:10px">
+      🔒 سياسة الخصوصية: لا تُنشر صور الوجوه دون إذن خطي موقع من ولي الأمر. يمكن طلب حذف أي صورة بمراسلة الإدارة.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>📞 تواصل معنا</h2>
+      <p>نحن في خدمتكم — الإدارة مفتوحة أيام الأسبوع</p>
+      <div class="line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="label">العنوان</div>
+            <div class="val">حي المعاريف، شارع الأمير مولاي عبد الله، الدار البيضاء 20100، المغرب</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="label">الهاتف</div>
+            <div class="val">+212 535 XX XX XX</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="label">البريد الإلكتروني</div>
+            <div class="val">contact@ecole-maarif.ma</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div class="label">ساعات الاستقبال الإداري</div>
+            <div class="val">الاثنين – الجمعة: 8:00 – 16:30<br>السبت: 8:00 – 12:00</div>
+          </div>
+        </div>
+        <!-- Map placeholder -->
+        <div style="background:var(--green-xl);border-radius:var(--rl);border:1px solid var(--border);height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+          <div style="font-size:36px">🗺️</div>
+          <div style="font-size:13px;color:var(--green);font-weight:500">خريطة Google Maps</div>
+          <div style="font-size:11px;color:var(--text-s)">استبدل هذا القسم بـ iframe الخريطة</div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>📧 أرسل رسالة للإدارة</h3>
+        <div class="form-row">
+          <label>الاسم الكامل *</label>
+          <input type="text" placeholder="أدخل اسمك الكامل">
+        </div>
+        <div class="form-row">
+          <label>رقم الهاتف</label>
+          <input type="tel" placeholder="0612345678">
+        </div>
+        <div class="form-row">
+          <label>الموضوع *</label>
+          <select>
+            <option>اختر الموضوع...</option>
+            <option>استفسار عن التسجيل</option>
+            <option>النتائج الدراسية</option>
+            <option>الغياب والتأخر</option>
+            <option>الأنشطة الموازية</option>
+            <option>اقتراح أو شكوى</option>
+            <option>موضوع آخر</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>الرسالة *</label>
+          <textarea placeholder="اكتب رسالتك هنا..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">إرسال الرسالة ✉️</button>
+        <p style="font-size:11px;color:var(--text-s);margin-top:10px;text-align:center">يُرد على رسائلكم خلال 24–48 ساعة أيام العمل</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>❓ الأسئلة الشائعة</h2>
+      <p>إجابات على أكثر الأسئلة شيوعاً من الآباء والأساتذة</p>
+      <div class="line"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>ما هي وثائق التسجيل المطلوبة للموسم الدراسي؟</span>
+          <span class="faq-arrow">⌄</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">تشمل وثائق التسجيل: شهادة الميلاد الأصلية، صورة بطاقة التعريف الوطنية لولي الأمر، 4 صور شمسية، شهادة التلقيح، ونتائج الموسم السابق للتلاميذ المنتقلين. تتوفر استمارة التسجيل في قسم الوثائق بهذه المنصة.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>ما هو إجراء التغيب عن الدراسة؟</span>
+          <span class="faq-arrow">⌄</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">في حالة غياب التلميذ، يجب إخبار الإدارة بالهاتف في أقرب وقت ممكن. عند العودة، يُقدم تبرير خطي موقع من ولي الأمر. الغياب المتكرر غير المبرر يستوجب استدعاء ولي الأمر.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>كيف يمكن الاطلاع على نتائج التلميذ؟</span>
+          <span class="faq-arrow">⌄</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">تُوزَّع النتائج في نهاية كل دورة دراسية عبر الأستاذ مباشرة. يمكن أيضاً تحميل ملخص النتائج من قسم الوثائق بهذه المنصة بعد إعلان الإدارة. لأي استفسار، يمكن مراسلة الإدارة عبر نموذج التواصل.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>ما هو اللباس المدرسي الرسمي؟</span>
+          <span class="faq-arrow">⌄</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">اللباس المدرسي المعتمد: مئزر أزرق فاتح للبنين وأزرق غامق للبنات. يُلزم الالتزام به من الاثنين إلى الجمعة. أيام التربية البدنية يُسمح بارتداء الزي الرياضي. تفاصيل اللباس وشعار المدرسة متوفرة في دليل الآباء.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>كيف يمكن الاستفادة من خدمات الدعم التربوي؟</span>
+          <span class="faq-arrow">⌄</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">يتوفر قسم الدعم التربوي بهذه المنصة على تمارين تعزيزية حسب المستوى والمادة. كما يُوجَّه التلاميذ إلى منصة مشروع الوزارية. التلاميذ ذوو الصعوبات يُحالون لخلية الدعم والمعالجة التابعة للمؤسسة.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>هل للمدرسة أنشطة موازية للتعليم النظامي؟</span>
+          <span class="faq-arrow">⌄</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">نعم، تتوفر المؤسسة على أندية: النادي البيئي، نادي القراءة، النادي الرياضي، ونادي الفنون. تُنظَّم كذلك رحلات بيداغوجية وزيارات ميدانية دورية. تتوفر تفاصيل الأنشطة في روزنامة المؤسسة.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">المدرسة الابتدائية الرائدة</div>
+        <p>فضاء تعليمي رائد يسعى لتنمية مهارات التلميذ وإكسابه القيم الأصيلة في إطار المنهاج الوطني المغربي.</p>
+        <div class="ministry-badge">🇲🇦 وزارة التربية الوطنية</div>
+      </div>
+      <div class="footer-col">
+        <h4>أقسام المنصة</h4>
+        <a href="#news">الأخبار والإعلانات</a>
+        <a href="#calendar">روزنامة الأنشطة</a>
+        <a href="#levels">المستويات والمواد</a>
+        <a href="#docs">وثائق وتحميلات</a>
+      </div>
+      <div class="footer-col">
+        <h4>الفضاءات</h4>
+        <a href="#spaces">فضاء الأستاذ</a>
+        <a href="#spaces">فضاء الولي</a>
+        <a href="#gallery">الصور والفيديو</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <a href="#contact">اتصل بنا</a>
+        <a href="#contact">بريد إلكتروني</a>
+        <a href="#docs">سياسة الخصوصية</a>
+        <a href="#docs">النظام الداخلي</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 المدرسة الابتدائية الرائدة — المعاريف. جميع الحقوق محفوظة.</span>
+      <span>منصة مفتوحة بدون تسجيل | لا كوكيز تتبعية</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ==============================
+   MOBILE MENU
+   ============================== */
+function openMenu() {
+  document.getElementById('mobileMenu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu(e) {
+  if (!e || e.target === document.getElementById('mobileMenu') || e.type === 'click') {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+/* ==============================
+   LANG TOGGLE
+   ============================== */
+function toggleLang() {
+  const btn = document.querySelector('.lang-btn');
+  btn.textContent = btn.textContent === 'FR' ? 'AR' : 'FR';
+}
+
+/* ==============================
+   CALENDAR
+   ============================== */
+const arMonths = ['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+let calDate = new Date(2026, 3, 1);
+const holidays = {'2025-11-18':'عيد الاستقلال','2026-1-1':true,'2026-1-12':'انطلاق الدورة الثانية','2026-2-21':'عطلة الفصل الثاني','2026-3-4':'رحلة بيداغوجية','2026-3-18':'حملة التلقيح'};
+
+function buildCal() {
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  document.getElementById('calMonthLabel').textContent = arMonths[m] + ' ' + y;
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m + 1, 0).getDate();
+  let html = '';
+  for (let i = 0; i < first; i++) html += '<div class="cal-day empty">0</div>';
+  const today = new Date();
+  for (let d = 1; d <= days; d++) {
+    const key = y+'-'+(m+1)+'-'+d;
+    const isToday = d === today.getDate() && m === today.getMonth() && y === today.getFullYear();
+    const isHol = key in holidays;
+    let cls = 'cal-day';
+    if (isToday) cls += ' today';
+    if (isHol) cls += (holidays[key] === true ? ' holiday' : ' event');
+    html += `<div class="${cls}" onclick="pickDay(${d})">${d}</div>`;
+  }
+  document.getElementById('calDays').innerHTML = html;
+  const evts = Object.entries(holidays).filter(([k]) => k.startsWith(y+'-'+(m+1)+'-'));
+  let evtHtml = '';
+  evts.forEach(([k,v]) => {
+    if (v !== true) {
+      const day = k.split('-')[2];
+      evtHtml += `<div class="event-item"><div class="event-dot" style="background:var(--gold)"></div><div><strong style="font-size:13px">${v}</strong> <span style="font-size:12px;color:var(--text-s)">${day} ${arMonths[m]}</span></div></div>`;
+    }
+  });
+  document.getElementById('calEvents').innerHTML = evtHtml || '<div style="font-size:13px;color:var(--text-s);padding:12px 0">لا توجد أحداث مبرمجة هذا الشهر.</div>';
+}
+function prevMonth() { calDate.setMonth(calDate.getMonth() - 1); buildCal(); }
+function nextMonth() { calDate.setMonth(calDate.getMonth() + 1); buildCal(); }
+function pickDay(d) {}
+buildCal();
+
+/* ==============================
+   LEVELS TABS
+   ============================== */
+function showLevel(n) {
+  document.querySelectorAll('.level-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach((btn,i) => btn.classList.toggle('active', i===n-1));
+  document.getElementById('level-'+n).classList.add('active');
+}
+
+/* ==============================
+   FAQ ACCORDION
+   ============================== */
+function toggleFaq(q) {
+  const item = q.parentElement;
+  const ans  = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => {
+    el.classList.remove('open');
+    el.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    ans.style.maxHeight = ans.scrollHeight + 'px';
+  }
+}
+
+/* ==============================
+   CONTACT FORM
+   ============================== */
+function submitForm() {
+  alert('شكراً! تم إرسال رسالتك. سيتم الرد خلال 24–48 ساعة.');
+}
+
+/* ==============================
+   SCROLL TO TOP + NAV HIGHLIGHT
+   ============================== */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('visible', window.scrollY > 300);
+  const sections = document.querySelectorAll('section[id], div.hero');
+  const links = document.querySelectorAll('nav a');
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id || 'news'; });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+cur));
+});
+</script>
+</body>
+</html>
